@@ -1,6 +1,7 @@
-import 'dart:math';
+
 
 import 'package:flutter/material.dart';
+import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:space_app/models/planetsInfo.dart';
 
 import 'package:space_app/widgets/custom_text.dart';
@@ -99,16 +100,30 @@ class _PlanetDetailsState extends State<PlanetDetails> {
               ),
             ),
             SizedBox(
-              width: 343,
-              height: 343,
-              child: ClipOval(
-                child: Image.asset(
-                  widget.planet.image,
-                  width: 280,
-                  height: 280,
-                  fit: BoxFit.cover,
-                ),
-              ),
+              // width:343,
+              // height: 343,
+              child: 
+      Container(
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(500),
+    boxShadow: [
+      BoxShadow(
+        color: widget.planet.glowColor.withValues(alpha: .6),
+        blurRadius: 40,
+        spreadRadius: 5,
+      ),
+    ],
+  ),
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(20),
+    child: Image.asset(
+      widget.planet.image,
+      fit: BoxFit.cover,
+      width: 343,
+      height: 343,
+    ),
+  ),
+),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(

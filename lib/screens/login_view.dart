@@ -9,7 +9,25 @@ class LoginView extends StatefulWidget {
   State<LoginView> createState() => _LoginViewState();
 }
 
-class _LoginViewState extends State<LoginView> {
+class _LoginViewState extends State<LoginView>
+    with SingleTickerProviderStateMixin {
+  late AnimationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 10),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -21,8 +39,18 @@ class _LoginViewState extends State<LoginView> {
             Positioned(
               left: -398,
               top: 33,
-              child: Image.asset("assets/sun.png", width: 740, height: 746),
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, child) {
+                  return Transform.rotate(
+                    angle: controller.value * .5 * 3.14,
+                    child: child,
+                  );
+                },
+                child: Image.asset("assets/sun.png", width: 740, height: 746),
+              ),
             ),
+
             Positioned(
               bottom: 219,
               left: 16,
@@ -39,14 +67,16 @@ class _LoginViewState extends State<LoginView> {
               right: 16,
               left: 16,
               bottom: 22,
-              child: CustomButton(onTap: () {
-
-                Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (context) => const HomeView(),
-    ),
-  );
-              }, text: 'Explore'),
+              child: CustomButton(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => const HomeView(),
+                    ),
+                  );
+                },
+                text: 'Explore',
+              ),
             ),
           ],
         ),
